@@ -6,7 +6,7 @@ string input = "";
 
 while (input != "quit")
 {
-    Console.WriteLine("\n1. Add task  2. View tasks  3. Quit");
+    Console.WriteLine("\n1. Add task  2. View tasks 3. Delete tasks 4. Quit");
     Console.Write("Choose: ");
     input = Console.ReadLine() ?? "";
 
@@ -26,5 +26,16 @@ while (input != "quit")
                 Console.WriteLine($"{i + 1}. {tasks[i]}");
     }
     else if (input == "3")
+    {
+        Console.Write("Enter task number to delete: ");
+        string num = Console.ReadLine() ?? "";
+        int index = int.Parse(num) - 1;
+        if (index >= 0 && index < tasks.Count)
+        {
+            tasks.RemoveAt(index);
+            Console.WriteLine("Task deleted.");
+        }
+    }
+    else if (input == "4")
         input = "quit";
 }
